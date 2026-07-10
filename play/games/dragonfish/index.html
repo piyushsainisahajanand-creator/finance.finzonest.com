@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html manifest="offline.appcache">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>Play Online Dragon Fish HTML5 Game | HTML5 Games</title>
+
+    <meta property="og:title" content="Play Online Dragon Fish HTML5 Game | HTML5 Games" />
+
+    <meta property="og:url" content="https://nextlevlplay.in/games/dragonfish/index.html" />
+    <meta property="og:type" content="game" />
+    <meta property=" og:description" content="Play Shark Game online free on HTML5 Games" />
+    <meta property="og:image" content="https://nextlevlplay.in/game_banner/banner_madshark.png" />
+    <meta name="keywords" content="Dragon Fish game online, shark game mod apk, shark game download, shark game pc, shark game ps4, shark game hack, shark game xbox, shark game apk, shark game idle, hungry shark game, baby shark game, card shark game, word shark game, hungry shark game online, miami shark game, baby shark game online, prehistoric shark game, green shark game booster apk, typing shark game, sharks game, sharks and minnows game, shark attack game, shark bite game, sharks game today, sharks game tonight, sharkboy and lavagirl game, shark typing game, sharks game schedule, sharks game tickets">
+    <meta name="author" content="HTML5 Games">
+
+
+    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="manifest" href="appmanifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="HandheldFriendly" content="true" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <style type="text/css">
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        html,
+        body {
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+            touch-action: none;
+            -ms-touch-action: none;
+        }
+
+        canvas {
+            touch-action-delay: none;
+            touch-action: none;
+            -ms-touch-action: none;
+        }
+    </style>
+    <link rel='canonical' href='#' />
+    <!-- google analytics -->
+
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TMHQ0Z2333"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            window.dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+
+        gtag('config', 'G-TMHQ0Z2333');
+    </script>
+
+
+    <!-- adsense -->
+
+    <script async data-ad-frequency-hint="30s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3111118294798377" # your publisher ID crossorigin="anonymous">
+    </script>
+    <script>
+        window.adsbygoogle = window.adsbygoogle || [];
+        var adBreak = adConfig = function(o) {
+            adsbygoogle.push(o);
+        }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BRGVRGV020"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-BRGVRGV020');
+    </script>
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2498207477061238"
+     crossorigin="anonymous"></script> -->
+
+</head>
+
+<body>
+    <div id="fb-root"></div>
+    <script>
+        // Issue a warning if trying to preview an exported project on disk.
+        (function() {
+            // Check for running exported on file protocol
+            if (window.location.protocol.substr(0, 4) === "file") {}
+        })();
+    </script>
+    <div id="c2canvasdiv">
+        <canvas id="c2canvas" width="1920" height="1080">
+      <h1>Your browser does not appear to support HTML5. Try upgrading your browser to the latest version. <a
+          href="http://www.whatbrowser.org">What is a browser?</a>
+        <br /><br /><a href="http://www.microsoft.com/windows/internet-explorer/default.aspx">Microsoft Internet
+          Explorer</a><br />
+        <a href="http://www.mozilla.com/firefox/">Mozilla Firefox</a><br />
+        <a href="http://www.google.com/chrome/">Google Chrome</a><br />
+        <a href="http://www.apple.com/safari/download/">Apple Safari</a><br />
+        <a href="http://www.google.com/chromeframe">Google Chrome Frame for Internet Explorer</a><br />
+      </h1>
+    </canvas>
+    </div>
+    <script src="jquery-2.1.1.min.js"></script>
+    <script src="c2runtime.js"></script>
+    <script>
+        // Size the canvas to fill the browser viewport.
+        jQuery(window).resize(function() {
+            cr_sizeCanvas(jQuery(window).width(), jQuery(window).height());
+        });
+        // Start the Construct 2 project running on window load.
+        jQuery(document).ready(function() {
+            // Create new runtime using the c2canvas
+            cr_createRuntime("c2canvas");
+        });
+        // Pause and resume on page becoming visible/invisible
+        function onVisibilityChanged() {
+            if (document.hidden || document.mozHidden || document.webkitHidden || document.msHidden)
+                cr_setSuspended(true);
+            else
+                cr_setSuspended(false);
+        };
+        document.addEventListener("visibilitychange", onVisibilityChanged, false);
+        document.addEventListener("mozvisibilitychange", onVisibilityChanged, false);
+        document.addEventListener("webkitvisibilitychange", onVisibilityChanged, false);
+        document.addEventListener("msvisibilitychange", onVisibilityChanged, false);
+        if (navigator.serviceWorker && navigator.serviceWorker.register) {
+            // Register an empty service worker to trigger web app install banners.
+            navigator.serviceWorker.register("sw.js", {
+                scope: "./"
+            });
+        }
+    </script>
+</body>
+
+</html>
