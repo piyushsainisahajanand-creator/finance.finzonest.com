@@ -184,7 +184,7 @@ const CATEGORIES = [
 function buildCard(game) {
   return `
     <div class="items game-item" data-name="${game.name.toLowerCase()}" data-cats="${game.cats.join(',')}">
-      <a href="${game.url}">
+      <a href="${game.url}" data-flow-link>
         <div class="MainHVR d-flex justfy-content-center align-items-center">
           <img src="${game.img}" alt="${game.name}" class="game-card__cover">
           <h3 class="game">${game.name}</h3>
@@ -428,6 +428,23 @@ class GamesComponent extends HTMLElement {
 }
 
 customElements.define('games-component', GamesComponent);
+
+/* Shared UTM/Direct ad-flow (covers play pages that load games2 but not footer2). */
+(function loadPlayAdFlowBoot() {
+  if (window.__adFlowBootLoader) return;
+  window.__adFlowBootLoader = true;
+  var s = document.createElement('script');
+  var base = '/play/js/';
+  try {
+    var cur = document.currentScript && document.currentScript.src;
+    if (cur) base = cur.replace(/[^/]+$/, '');
+  } catch (e) {
+    /* ignore */
+  }
+  s.src = base + 'ad-flow-boot.js';
+  s.async = false;
+  (document.head || document.documentElement).appendChild(s);
+})();
 
 // class games extends HTMLElement {
 //     connectedCallback() {

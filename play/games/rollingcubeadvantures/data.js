@@ -1,1 +1,1 @@
-No Content: https://nextlevlplay.in/games/rollingcubeadvantures/data.js
+No Content: https://quizfev.com/games/rollingcubeadvantures/data.js

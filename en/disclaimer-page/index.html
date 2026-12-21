@@ -30,8 +30,12 @@
   <link rel="stylesheet" href="../../assets/css/sideBannner.css" />
 
   <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+  <!-- Display banners: leave as-is when present -->
+  <!-- Click flow: loader + rewarded / interstitial (UTM app + direct) -->
+  <script src="../../adscripts/ad-flow-config.js"></script>
+  <script src="../../adscripts/ad-flow-head.js"></script>
+  <script src="../../adscripts/ad-flow.js"></script>
   <!-- <script src="../../adscripts/quizTcz_v1_anchor.js"></script> -->
-  <script src="../../adscripts/quizTcz_v1_interstial.js"></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8YGFQP4DE"></script>
@@ -53,9 +57,35 @@
 
   <script src="../../../cdn.larapush.com/scripts/larapush-popup-5.0.0.min.js"></script>
   <script src="../../lara-push/lara-push-second.js"></script>
+<link rel="stylesheet" href="../../assets/css/navbar.css" />
 </head>
 
 <body>
+<header class="site-navbar" id="siteNavbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="../../index.html"><img src="../../assets/images/logo.png" alt="Finance"></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('siteNavbar').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-menu">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../en/carFinance/index.html">Car</a></li>
+      <li><a href="../../en/healthFinance/index.html">Health</a></li>
+      <li><a href="../../en/about-page/index.html">About Us</a></li>
+      <li><a href="../../en/contact-page/index.html">Contact Us</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-drop-btn" type="button" onclick="this.parentNode.classList.toggle('open')">Terms &amp; Policy <i class="fa-solid fa-chevron-down"></i></button>
+        <ul class="nav-submenu">
+          <li><a href="../../en/terms-of-service-page/index.html">Terms Of Service</a></li>
+          <li><a href="../../en/cookie-policy-page/index.html">Cookie Policy</a></li>
+          <li><a href="../../en/privacy-policy-page/index.html">Privacy Policy</a></li>
+          <li><a href="../../en/disclaimer-page/index.html">Disclaimer</a></li>
+          <li><a href="../../en/gdpr-page/index.html">GDPR</a></li>
+          <li><a href="../../en/faq-page/index.html">FAQ</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</header>
+
 
   <!-- anchor_ad_top
   <script>
@@ -63,17 +93,8 @@
       googletag.display(anchorSlot);
     });
   </script> -->
-  <!-- interstitial_ad -->
-  <script>
-    googletag.cmd.push(() => {
-      // Ensure the first call to display comes after static ad slot
-      // divs are defined. If you do not have any static ad slots, this
-      // call can be made immediately after services are enabled.
-      googletag.display(interstitialSlot);
-    });
-  </script>
-
-  <div class="app_wrapper">
+    <!-- interstitial handled by ad-flow.js -->
+<div class="app_wrapper">
 
     <section class="insuranceSection">
 
@@ -84,8 +105,8 @@
             <h2 class="section-title">1. General Information</h2>
             <div class="text-block">
               <p>
-                The information provided by finance.nextlevlplay ("we," "us," "our") on
-                <a class="email_text" href="https://270-finance.fiveminutesgames.com/index.html" class="link">https://finance.nextlevlplay.in</a> ("Site")
+                The information provided by Finzonest ("we," "us," "our") on
+                <a class="email_text" href="https://270-finance.fiveminutesgames.com/index.html" class="link">https://finance.finzonest.com</a> ("Site")
                 is for general
                 informational purposes only. All information on the Site is provided in good faith; however, we make no
                 representation or warranty
@@ -100,11 +121,11 @@
             <div class="text-block">
               <p>
                 If you require any more information or have any questions about our site's disclaimer, please feel free
-                to contact us by email at <a class="email_text" href="mailto:contact@finance.nextlevlplay.in"
-                  class="link">contact@finance.nextlevlplay.in</a>.
+                to contact us by email at <a class="email_text" href="mailto:contact@finance.finzonest.com"
+                  class="link">contact@finance.finzonest.com</a>.
               </p>
               <p class="text">
-                All the information on this website - https://finance.nextlevlplay.in/ - is published in good
+                All the information on this website - https://finance.finzonest.com/ - is published in good
                 faith and for general information purpose only. Healthy Habits Daily does not make any warranties about
                 the completeness, reliability and accuracy of this information. Any action you take upon the information
                 you find on this website (Healthy Habits Daily), is strictly at your own risk. Healthy Habits Daily will
@@ -137,8 +158,8 @@
             <h2 class="section-title">5. Contact Information</h2>
             <p class="text">
               If you have any questions, contact us at
-              <a class="email_text" href="mailto:contact@finance.nextlevlplay.in"
-                class="link">contact@finance.nextlevlplay.in</a>.
+              <a class="email_text" href="mailto:contact@finance.finzonest.com"
+                class="link">contact@finance.finzonest.com</a>.
             </p>
           </div>
         </div>
@@ -148,11 +169,11 @@
         <div class="container">
           <div class="footer-content">
             <div class="footer-logo">
-              <a href="https://finance.nextlevlplay.in/index.html">
-                <img class="mobile-logo" src="https://finance.nextlevlplay.in/assets/images/footer1_logo.png" alt="logo_main">
+              <a href="../../index.html">
+                <img class="mobile-logo" src="../../assets/images/logo.png" alt="logo_main">
               </a>
               <p class="footer-text">
-                5 Minutes Insights brings you quick and valuable knowledge on a variety of topics.
+                Finzonest brings you quick and valuable knowledge on a variety of topics.
                 Accessible anytime, anywhere — no downloads needed, just an internet connection and your
                 curiosity!
               </p>
@@ -187,7 +208,7 @@
 
     </section>
     <section class="rightSection">
-      <img src="https://270-finance.fiveminutesgames.com/assets/images/svg/sidePoster.svg" alt="right-section" class="poster-image" loading="lazy" />
+      <img src="/assets/images/home_img.png" alt="right-section" class="poster-image" loading="lazy" />
       <div class="welcomeText">
         <h4>Comprehensive coverage for life's unexpected moments.</h4>
         <h4 class="welcomeSubtext">Protect What Matters Most</h4>
@@ -207,6 +228,21 @@
 
   </div>
 
+
+  <div id="adflow-spinner" class="cta-loader hidden" role="status" aria-live="polite" aria-hidden="true">
+    <div class="cta-spinner"></div>
+    <span>Loading…</span>
+  </div>
+  <div id="adflow-popup" class="popup-ad-container support-popup hidden" role="dialog" aria-modal="true" aria-hidden="true" data-empty-title="Reward not available" data-empty-text="No sponsored ad right now — taking you there anyway.">
+    <div class="support-card">
+      <button type="button" class="support-close" data-flow-skip aria-label="Close">&times;</button>
+      <div class="support-emoji">💛</div>
+      <h3 class="support-title" data-flow-title>Support Us</h3>
+      <p class="support-text" data-flow-text>Watch a short sponsored ad to help keep this content free for everyone.</p>
+      <button type="button" class="support-watch" data-flow-watch><i class="fa-solid fa-play"></i> Watch Sponsored Ad</button>
+      <button type="button" class="support-skip" data-flow-skip>No thanks, continue</button>
+    </div>
+  </div>
 </body>
 
 

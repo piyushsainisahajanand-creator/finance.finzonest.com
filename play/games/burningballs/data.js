@@ -1,1 +1,1 @@
-No Content: https://nextlevlplay.in/games/burningballs/data.js
+No Content: https://quizfev.com/games/burningballs/data.js

@@ -1,1 +1,1 @@
-No Content: https: //nextlevlplay.in/games/bemillionaire/sw.js
+No Content: https: //quizfev.com/games/bemillionaire/sw.js

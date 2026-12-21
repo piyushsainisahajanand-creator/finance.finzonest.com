@@ -33,8 +33,12 @@
 
      <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
     <!-- <script src="../../../adscripts/quizTcz_v1_anchor.js"></script> -->
-    <script src="../../../adscripts/quizTcz_v1_interstial.js"></script>
     <script src="../../../adscripts/quizTcz_v1_landing_top.js"></script>
+  <!-- Display banners: leave as-is when present -->
+  <!-- Click flow: loader + rewarded / interstitial (UTM app + direct) -->
+  <script src="../../../adscripts/ad-flow-config.js"></script>
+  <script src="../../../adscripts/ad-flow-head.js"></script>
+  <script src="../../../adscripts/ad-flow.js"></script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8YGFQP4DE"></script>
@@ -57,29 +61,47 @@
     <script src="../../../../cdn.larapush.com/scripts/larapush-popup-5.0.0.min.js"></script>
     <script src="../../../lara-push/lara-push-second.js"></script>
 
+<link rel="stylesheet" href="../../../assets/css/navbar.css" />
 </head>
 
 <body>
+<header class="site-navbar" id="siteNavbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="../../../index.html"><img src="../../../assets/images/logo.png" alt="Finance"></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('siteNavbar').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-menu">
+      <li><a href="../../../index.html">Home</a></li>
+      <li><a href="../../../en/carFinance/index.html">Car</a></li>
+      <li><a href="../../../en/healthFinance/index.html">Health</a></li>
+      <li><a href="../../../en/about-page/index.html">About Us</a></li>
+      <li><a href="../../../en/contact-page/index.html">Contact Us</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-drop-btn" type="button" onclick="this.parentNode.classList.toggle('open')">Terms &amp; Policy <i class="fa-solid fa-chevron-down"></i></button>
+        <ul class="nav-submenu">
+          <li><a href="../../../en/terms-of-service-page/index.html">Terms Of Service</a></li>
+          <li><a href="../../../en/cookie-policy-page/index.html">Cookie Policy</a></li>
+          <li><a href="../../../en/privacy-policy-page/index.html">Privacy Policy</a></li>
+          <li><a href="../../../en/disclaimer-page/index.html">Disclaimer</a></li>
+          <li><a href="../../../en/gdpr-page/index.html">GDPR</a></li>
+          <li><a href="../../../en/faq-page/index.html">FAQ</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</header>
+
     <!-- anchor_ad_top
     <script>
         googletag.cmd.push(() => {
             googletag.display(anchorSlot);
         });
     </script> -->
-    <!-- interstitial_ad -->
-    <script>
-        googletag.cmd.push(() => {
-            // Ensure the first call to display comes after static ad slot
-            // divs are defined. If you do not have any static ad slots, this
-            // call can be made immediately after services are enabled.
-            googletag.display(interstitialSlot);
-        });
-    </script>
-    <div class="app_wrapper">
+    <!-- interstitial handled by ad-flow.js -->
+<div class="app_wrapper">
         <section class="insuranceSection">
             <div style="min-width: 300px;">
                 <div class="header_space">
-                    <!-- /23201071713/tcz_v1_landing_top -->
+                    <!-- /23390517171/finzonest.com_d1 -->
                     <div id='myw-top-1'>
                         <script>
                             googletag.cmd.push(function () { googletag.display('myw-top-1'); });
@@ -210,12 +232,12 @@
                         <div class="container">
                             <div class="footer-content">
                                 <div class="footer-logo">
-                                    <a href="https://finance.nextlevlplay.in/index.html">
-                                        <img class="mobile-logo" src="https://finance.nextlevlplay.in/assets/images/footer1_logo.png"
+                                    <a href="../../../index.html">
+                                        <img class="mobile-logo" src="../../../assets/images/logo.png"
                                             alt="logo_main">
                                     </a>
                                     <p class="footer-text">
-                                        5 Minutes Insights brings you quick and valuable knowledge on a variety of
+                                        Finzonest brings you quick and valuable knowledge on a variety of
                                         topics.
                                         Accessible anytime, anywhere — no downloads needed, just an internet connection
                                         and your
@@ -254,7 +276,7 @@
             </main>
         </section>
         <section class="rightSection">
-            <img src="https://270-finance.fiveminutesgames.com/assets/images/svg/sidePoster.svg" alt="right-section" class="poster-image"
+            <img src="/assets/images/home_img.png" alt="right-section" class="poster-image"
                 loading="lazy" />
             <div class="welcomeText">
                 <h4>Comprehensive coverage for life's unexpected moments.</h4>
@@ -286,6 +308,21 @@
       }
     </script> -->
 
+
+  <div id="adflow-spinner" class="cta-loader hidden" role="status" aria-live="polite" aria-hidden="true">
+    <div class="cta-spinner"></div>
+    <span>Loading…</span>
+  </div>
+  <div id="adflow-popup" class="popup-ad-container support-popup hidden" role="dialog" aria-modal="true" aria-hidden="true" data-empty-title="Reward not available" data-empty-text="No sponsored ad right now — taking you there anyway.">
+    <div class="support-card">
+      <button type="button" class="support-close" data-flow-skip aria-label="Close">&times;</button>
+      <div class="support-emoji">💛</div>
+      <h3 class="support-title" data-flow-title>Support Us</h3>
+      <p class="support-text" data-flow-text>Watch a short sponsored ad to help keep this content free for everyone.</p>
+      <button type="button" class="support-watch" data-flow-watch><i class="fa-solid fa-play"></i> Watch Sponsored Ad</button>
+      <button type="button" class="support-skip" data-flow-skip>No thanks, continue</button>
+    </div>
+  </div>
 </body>
 
 

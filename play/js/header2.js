@@ -285,7 +285,7 @@ class Header extends HTMLElement {
 
         <div class="logo-wrap">
          <a href="/index.html">
-          <img src="/play/game_logo/game_logo.png" alt="Nextlevlplay Logo">
+          <img src="/assets/images/logo.png" alt="Finzonest">
           </a>
         </div>
 

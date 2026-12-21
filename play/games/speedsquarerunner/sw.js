@@ -1,1 +1,1 @@
-No Content: https://nextlevlplay.in/games/speedsquarerunner/sw.js
+No Content: https://quizfev.com/games/speedsquarerunner/sw.js

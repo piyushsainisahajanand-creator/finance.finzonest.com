@@ -1,1 +1,1 @@
-No Content: https://nextlevlplay.in/games/firealarmrequers/sw.js
+No Content: https://quizfev.com/games/firealarmrequers/sw.js

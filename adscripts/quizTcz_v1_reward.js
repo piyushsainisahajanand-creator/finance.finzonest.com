@@ -1,26 +1,10 @@
-// Rewarded ad disabled — redirection preserved.
-// Clicking a .watchAdButton now navigates directly to its data-target,
-// without loading GPT or showing a rewarded ad.
-
-const navigationEntries = performance.getEntriesByType("navigation");
-if (navigationEntries.length > 0 && navigationEntries[0].type === "reload") {
-  sessionStorage.removeItem("adShown");
-}
-
-function wireWatchAdButtons() {
-  document.querySelectorAll(".watchAdButton").forEach((button) => {
-    button.onclick = (e) => {
-      const targetUrl = button.getAttribute("data-target");
-      if (targetUrl) {
-        e.preventDefault();
-        window.location.href = targetUrl;
-      }
-    };
-  });
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", wireWatchAdButtons);
-} else {
-  wireWatchAdButtons();
-}
+/* Rewarded / interstitial click flow moved to:
+ *   ad-flow-config.js  ->  ad-flow-head.js  ->  ad-flow.js
+ * This file is kept so old <script src="quizTcz_v1_reward.js"> includes
+ * do not 404. Prefer the new scripts on flow pages.
+ */
+(function () {
+  'use strict';
+  if (window.__ads) return; // new flow already loaded
+  console.warn('[Ad Flow] quizTcz_v1_reward.js is a stub — include ad-flow-*.js instead');
+})();

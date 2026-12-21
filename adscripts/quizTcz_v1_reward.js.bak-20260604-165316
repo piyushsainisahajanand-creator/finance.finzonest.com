@@ -115,7 +115,7 @@ loadGPTScript(() => {
     function setupRewardedAd(targetUrl) {
       rewardPayload = null;
       rewardedSlot = googletag.defineOutOfPageSlot(
-        "23330730517/nextlevlplay.in_reward",
+        "23371784599/quizfev.com_reward",
         googletag.enums.OutOfPageFormat.REWARDED
       );
 

@@ -1,1 +1,1 @@
-No Content: https://nextlevlplay.in/games/sandsortpuzzle/sw.js
+No Content: https://quizfev.com/games/sandsortpuzzle/sw.js

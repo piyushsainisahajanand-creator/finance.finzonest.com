@@ -2,7 +2,7 @@ window.googletag = window.googletag || { cmd: [] };
 googletag.cmd.push(function () {
   googletag
     .defineSlot(
-      "23330730517/nextlevlplay.in_d2",
+      "23390517171/finzonest.com_d2",
       [
         [300, 250], [300, 600], [320, 480], [336, 280]
       ],
@@ -55,7 +55,7 @@ googletag.cmd.push(function () {
 //         // Define the slot
 //         googletag
 //           .defineSlot(
-//             "/23201071713/tcz_v1_landing_top",
+//             "/23390517171/finzonest.com_d1",
 //             [[300, 250], [300, 600], [320, 480], [336, 280]],
 //             adDivId
 //           )

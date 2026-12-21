@@ -30,8 +30,12 @@
     <link rel="stylesheet" href="../../assets/css/sideBannner.css" />
 
     <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+  <!-- Display banners: leave as-is when present -->
+  <!-- Click flow: loader + rewarded / interstitial (UTM app + direct) -->
+  <script src="../../adscripts/ad-flow-config.js"></script>
+  <script src="../../adscripts/ad-flow-head.js"></script>
+  <script src="../../adscripts/ad-flow.js"></script>
     <!-- <script src="../../adscripts/quizTcz_v1_anchor.js"></script> -->
-    <script src="../../adscripts/quizTcz_v1_interstial.js"></script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8YGFQP4DE"></script>
@@ -54,9 +58,35 @@
     <script src="../../../cdn.larapush.com/scripts/larapush-popup-5.0.0.min.js"></script>
     <script src="../../lara-push/lara-push-second.js"></script>
 
+<link rel="stylesheet" href="../../assets/css/navbar.css" />
 </head>
 
 <body>
+<header class="site-navbar" id="siteNavbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="../../index.html"><img src="../../assets/images/logo.png" alt="Finance"></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('siteNavbar').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-menu">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../en/carFinance/index.html">Car</a></li>
+      <li><a href="../../en/healthFinance/index.html">Health</a></li>
+      <li><a href="../../en/about-page/index.html">About Us</a></li>
+      <li><a href="../../en/contact-page/index.html">Contact Us</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-drop-btn" type="button" onclick="this.parentNode.classList.toggle('open')">Terms &amp; Policy <i class="fa-solid fa-chevron-down"></i></button>
+        <ul class="nav-submenu">
+          <li><a href="../../en/terms-of-service-page/index.html">Terms Of Service</a></li>
+          <li><a href="../../en/cookie-policy-page/index.html">Cookie Policy</a></li>
+          <li><a href="../../en/privacy-policy-page/index.html">Privacy Policy</a></li>
+          <li><a href="../../en/disclaimer-page/index.html">Disclaimer</a></li>
+          <li><a href="../../en/gdpr-page/index.html">GDPR</a></li>
+          <li><a href="../../en/faq-page/index.html">FAQ</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</header>
+
 
     <!-- anchor_ad_top
     <script>
@@ -64,17 +94,8 @@
             googletag.display(anchorSlot);
         });
     </script> -->
-    <!-- interstitial_ad -->
-    <script>
-        googletag.cmd.push(() => {
-            // Ensure the first call to display comes after static ad slot
-            // divs are defined. If you do not have any static ad slots, this
-            // call can be made immediately after services are enabled.
-            googletag.display(interstitialSlot);
-        });
-    </script>
-
-    <div class="app_wrapper">
+    <!-- interstitial handled by ad-flow.js -->
+<div class="app_wrapper">
 
         <section class="insuranceSection">
 
@@ -85,7 +106,7 @@
                         <!-- <h2 class="section-title">1. Privacy Policy for Insights</h2> -->
                         <div class="text-block">
                             <p>One of the main priorities of Insights Daily, accessible from
-                                https://finance.nextlevlplay.in/, is the privacy of our visitors. This Privacy
+                                https://finance.finzonest.com/, is the privacy of our visitors. This Privacy
                                 Policy document contains types of information that is collected and recorded by Insights
                                 Daily and how we use it.</p>
                             <p>If you have additional questions or require more information about our Privacy Policy, do
@@ -110,17 +131,17 @@
                     <div class="section">
                         <h2 class="section-title">2. Our Advertising Partners</h2>
                         <p class="text">You may consult this list to find the Privacy Policy for each of the advertising
-                            partners of https://finance.nextlevlplay.in/ Third-party ad servers or ad networks
+                            partners of https://finance.finzonest.com/ Third-party ad servers or ad networks
                             uses technologies
                             like cookies, JavaScript, or Web Beacons that are used in their respective advertisements
-                            and links that appear on finance.nextlevlplay, which are sent directly to users’
+                            and links that appear on Finzonest, which are sent directly to users’
                             browser.
                             They automatically receive your IP address when this occurs. These technologies are used to
                             measure the effectiveness of their advertising campaigns and/or to personalize the
                             advertising content that you see on websites that you visit. Note that
-                            finance.nextlevlplay has no access to or control over these cookies that are used by
+                            Finzonest has no access to or control over these cookies that are used by
                             third-party advertisers.
-                            Read more at: https://finance.nextlevlplay.in/</p>
+                            Read more at: https://finance.finzonest.com/</p>
                         <ul class="contact_us_list">
                             <li>Google</li>
                         </ul>
@@ -128,32 +149,32 @@
 
                     <div class="section">
                         <h2 class="section-title">3. Third Party Privacy Policies </h2>
-                        <p class="text">finance.nextlevlplay Privacy Policy does not apply to other advertisers or
+                        <p class="text">finance.finzonest.com Privacy Policy does not apply to other advertisers or
                             websites. Thus, we are advising you to consult the respective Privacy Policies of these
                             third-party ad servers for more detailed information. It may include their practices and
                             instructions about how to opt-out of certain options. You can choose to disable cookies
                             through your individual browser options. To know more detailed information about cookie
                             management with specific web browsers, it can be found at the browsers’ respective websites.
-                            Read more at: https://finance.nextlevlplay.in/</p>
+                            Read more at: https://finance.finzonest.com/</p>
                     </div>
 
                     <div class="section">
                         <h2 class="section-title">4. Children's Privacy</h2>
                         <p class="text"><strong>Another part of our priority is adding protection for children while
                                 using the internet. We encourage parents and guardians to observe, participate in,
-                                and/or monitor and guide their online activity. finance.nextlevlplay does not
+                                and/or monitor and guide their online activity. Finzonest does not
                                 knowingly collect any Personal Identifiable Information from children under the age of
                                 13. If you think that your child provided this kind of information on our website, we
                                 strongly encourage you to contact us immediately and we will do our best efforts to
                                 promptly remove such information from our records.
-                                Read more at: https://finance.nextlevlplay.in/</strong></p>
+                                Read more at: https://finance.finzonest.com/</strong></p>
                     </div>
 
                     <div class="section">
                         <h2 class="section-title">5. Online Privacy Policy Only</h2>
                         <p class="text">This Privacy Policy only covers our online activities and applies to visitors to
                             our website only with respect to the personally identifiable information they have provided
-                            and/or collect on https://finance.nextlevlplay.in/ This policy is not applicable to
+                            and/or collect on https://finance.finzonest.com/ This policy is not applicable to
                             any offline or
                             online information that is collected from channels other than this website.
                         </p>
@@ -162,8 +183,8 @@
                     <div class="section-text">
                         <h2 class="section-title">6. Contact Information</h2>
                         <p class="text">If you have any questions about these Terms of Service, please contact us at <a
-                                class="email_text" href="mailto:contact@finance.nextlevlplay.in"
-                                class="link">contact@finance.nextlevlplay.in</a>.</p>
+                                class="email_text" href="mailto:contact@finance.finzonest.com"
+                                class="link">contact@finance.finzonest.com</a>.</p>
                     </div>
                 </div>
             </div>
@@ -172,11 +193,11 @@
                 <div class="container">
                     <div class="footer-content">
                         <div class="footer-logo">
-                            <a href="https://finance.nextlevlplay.in/index.html">
-                                <img class="mobile-logo" src="https://finance.nextlevlplay.in/assets/images/footer1_logo.png" alt="logo_main">
+                            <a href="../../index.html">
+                                <img class="mobile-logo" src="../../assets/images/logo.png" alt="logo_main">
                             </a>
                             <p class="footer-text">
-                                5 Minutes Insights brings you quick and valuable knowledge on a variety of topics.
+                                Finzonest brings you quick and valuable knowledge on a variety of topics.
                                 Accessible anytime, anywhere — no downloads needed, just an internet connection and your
                                 curiosity!
                             </p>
@@ -211,7 +232,7 @@
 
         </section>
         <section class="rightSection">
-            <img src="https://270-finance.fiveminutesgames.com/assets/images/svg/sidePoster.svg" alt="right-section" class="poster-image" loading="lazy" />
+            <img src="/assets/images/home_img.png" alt="right-section" class="poster-image" loading="lazy" />
             <div class="welcomeText">
                 <h4>Comprehensive coverage for life's unexpected moments.</h4>
                 <h4 class="welcomeSubtext">Protect What Matters Most</h4>
@@ -231,6 +252,21 @@
 
     </div>
 
+
+  <div id="adflow-spinner" class="cta-loader hidden" role="status" aria-live="polite" aria-hidden="true">
+    <div class="cta-spinner"></div>
+    <span>Loading…</span>
+  </div>
+  <div id="adflow-popup" class="popup-ad-container support-popup hidden" role="dialog" aria-modal="true" aria-hidden="true" data-empty-title="Reward not available" data-empty-text="No sponsored ad right now — taking you there anyway.">
+    <div class="support-card">
+      <button type="button" class="support-close" data-flow-skip aria-label="Close">&times;</button>
+      <div class="support-emoji">💛</div>
+      <h3 class="support-title" data-flow-title>Support Us</h3>
+      <p class="support-text" data-flow-text>Watch a short sponsored ad to help keep this content free for everyone.</p>
+      <button type="button" class="support-watch" data-flow-watch><i class="fa-solid fa-play"></i> Watch Sponsored Ad</button>
+      <button type="button" class="support-skip" data-flow-skip>No thanks, continue</button>
+    </div>
+  </div>
 </body>
 
 

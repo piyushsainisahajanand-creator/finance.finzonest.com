@@ -152,7 +152,7 @@ class SimpleHeader extends HTMLElement {
               <button class="simple-openbtn" onclick="openSimpleNav()">☰</button>
               <div class="simple-logo-wrap">
                   <a href="/index.html">
-                <img src="/play/game_logo/game_logo.png" alt="NextlevlplayLogo">
+                <img src="/assets/images/logo.png" alt="NextlevlplayLogo">
                 </a>
               </div>
             
