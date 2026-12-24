@@ -4,11 +4,10 @@
  *  Full-page loader is config-controlled and currently disabled for all flows.
  *  Footer links are excluded (no loader, no ads).
  *
- *  UTM:   page load / page change -> no rewarded ad
- *         first configured clicks -> loader -> rewarded (no Watch Ad popup)
+ *  UTM:   page load with any utm_* tag -> rewarded ad
+ *         first configured clicks -> rewarded
  *         later card clicks        -> destination directly
  *  Direct: click -> interstitial -> destination
- *          Watch Ad popup: NEVER
  *
  *  The visitor ALWAYS reaches the destination (click mode). Every branch ends
  *  at the one idempotent `go()`.
@@ -42,8 +41,7 @@
   var timers = {};
   var appClickFallback = 0;
   var ads = null;
-  var ui = { popup: null, spinner: null, title: null, text: null, watch: null, skips: [] };
-  var defaultCopy = { title: '', text: '', watch: '' };
+  var ui = { spinner: null };
 
   domReady(function () {
     startInit(0);
@@ -82,7 +80,7 @@
   }
 
   function initFlow() {
-    ensurePopupStyles();
+    ensureStyles();
     readUI();
     // Capture phase so we beat native <a> navigation on play cards.
     document.addEventListener('click', onDocumentClick, true);
@@ -235,7 +233,6 @@
     var event = state.rewardEvent;
     if (!event) return toInterstitial();
     hideSpinner();
-    hidePopup();
     log('opening rewarded ad');
     state.rewardOpening = true;
     try {
@@ -329,7 +326,6 @@
 
     if (state.reward === 'spent') armReward();
 
-    // Direct traffic must never show the Watch Ad support popup.
     state.interLeft = interCountForVisitor();
     log('click -> ' + dest + ' | visitor:direct Interstitial');
     runDirectInter();
@@ -428,11 +424,6 @@
   }
 
   /* ------------------------------ direct path ------------------------------- */
-  function runDirectPopup() {
-    // Retained only as a compatibility fallback. Direct visitors never open popup UI.
-    return runDirectInter();
-  }
-
   function runDirectInter() {
     showSpinner();
     var delay =
@@ -443,97 +434,9 @@
     });
   }
 
-  function openSupportPopup() {
-    restorePopupCopy();
-    ui.popup.classList.remove('hidden');
-    ui.popup.setAttribute('aria-hidden', 'false');
-
-    var handled = false;
-    var once = function (fn) {
-      return function () {
-        if (handled) return;
-        handled = true;
-        fn();
-      };
-    };
-
-    var watch = once(function () {
-      if (state.reward === 'ready') {
-        hidePopup();
-        showSpinner();
-        return openReward();
-      }
-      if (state.reward === 'loading' || state.gpt === 'pending') {
-        showWatchLoading();
-        waitForReward(ads.cfg.adFlow.timings.popupWait, function () {
-          if (state.reward !== 'ready') return showUnavailable();
-          hidePopup();
-          showSpinner();
-          openReward();
-        });
-        return;
-      }
-      showUnavailable();
-    });
-
-    var skip = once(function () {
-      log('popup skipped');
-      hidePopup();
-      if (state.interLeft <= 0) state.interLeft = 1;
-      toInterstitial();
-    });
-
-    if (ui.watch) ui.watch.onclick = watch;
-    for (var i = 0; i < ui.skips.length; i++) ui.skips[i].onclick = skip;
-    ui.popup.onclick = function (ev) {
-      if (ev.target === ui.popup) skip();
-    };
-  }
-
-  /** Legacy popup helper; direct traffic is forced to interstitial in onDocumentClick. */
-  function popupDue() {
-    var every = ads.cfg.adFlow.popupEvery;
-    if (every <= 0) return false;
-    if (every === 1) return true;
-
-    var KEY = 'ad_flow_clicks';
-    var count = 0;
-    try {
-      count = parseInt(sessionStorage.getItem(KEY) || '0', 10) || 0;
-    } catch (e) {
-      return true;
-    }
-    count += 1;
-    try {
-      sessionStorage.setItem(KEY, String(count));
-    } catch (e) {
-      /* ignore */
-    }
-    var due = count % every === 1;
-    log('direct content click #' + count + ' — ' + (due ? 'Watch Popup' : 'Interstitial'));
-    return due;
-  }
-
-  function showUnavailable() {
-    log('reward not available');
-    var popup = ui.popup;
-    if (!popup) return toInterstitial();
-    if (ui.title) ui.title.textContent = popup.dataset.emptyTitle || 'Reward not available';
-    if (ui.text)
-      ui.text.textContent =
-        popup.dataset.emptyText || 'No sponsored ad right now — taking you there.';
-    if (ui.watch) ui.watch.classList.add('hidden');
-    for (var i = 0; i < ui.skips.length; i++) ui.skips[i].classList.add('hidden');
-    arm('dwell', ads.cfg.adFlow.timings.unavailableDwell, function () {
-      hidePopup();
-      toInterstitial();
-    });
-  }
-
   /* ------------------------------ interstitial ------------------------------ */
   function toInterstitial() {
     if (state.navigated) return;
-    hidePopup();
     showSpinner();
 
     if (state.interLeft <= 0) {
@@ -654,7 +557,6 @@
     state.interPhase = 'done';
     state.interLeft = 0;
     clearAll();
-    hidePopup();
     hideSpinner();
 
     if (state.mode === 'auto') return endAutoFlow();
@@ -702,73 +604,21 @@
     state.interPhase = 'idle';
     state.interLeft = 0;
     state.waiters.length = 0;
-    hidePopup();
     hideSpinner();
-    restorePopupCopy();
     if (!state.rewardSlot) armReward();
   }
 
   /* ---------------------------------- UI ------------------------------------ */
-  function ensurePopupStyles() {
-    if (document.getElementById('adflow-popup-critical-css')) return;
+  function ensureStyles() {
+    if (document.getElementById('adflow-critical-css')) return;
     var style = document.createElement('style');
-    style.id = 'adflow-popup-critical-css';
-    style.textContent =
-      '.hidden{display:none!important}' +
-      '.popup-ad-container{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);z-index:1000}' +
-      '.support-popup{z-index:1050}' +
-      '.support-card{position:relative;width:calc(100% - 40px);max-width:340px;padding:30px 22px 20px;text-align:center;background:#20213f;border:1px solid #404380;border-radius:20px;box-shadow:0 20px 50px rgb(0 0 0 / 50%);font-family:Arial,sans-serif}' +
-      '.support-emoji{font-size:42px;line-height:1}' +
-      '.support-title{margin:10px 0 0;font-size:22px;font-weight:800;color:#fff}' +
-      '.support-text{margin:10px 0 18px;font-size:14px;line-height:1.55;color:#c9cef2}' +
-      '.support-watch{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border:1px solid #404380;border-radius:12px;background:#ff6b35;color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0 / 35%)}' +
-      '.support-watch:hover{background:#ff814f}.support-watch.is-loading{opacity:.75;cursor:progress}' +
-      '.support-skip{display:block;width:100%;margin-top:10px;padding:8px;border:0;background:transparent;color:#8789c3;font-size:13px;cursor:pointer}.support-skip:hover{color:#c9cef2}' +
-      '.support-close{position:absolute;top:10px;right:12px;width:26px;height:26px;border:0;background:transparent;color:#8789c3;font-size:22px;line-height:1;cursor:pointer}.support-close:hover{color:#fff}' +
-      '.support-btn-spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;animation:cta-spin .8s linear infinite}' +
-      '@keyframes cta-spin{to{transform:rotate(360deg)}}';
+    style.id = 'adflow-critical-css';
+    style.textContent = '.hidden{display:none!important}';
     (document.head || document.documentElement).appendChild(style);
   }
 
   function readUI() {
-    var popup = document.getElementById('adflow-popup');
-    ui = {
-      popup: popup,
-      spinner: document.getElementById('adflow-spinner'),
-      title: popup ? popup.querySelector('[data-flow-title]') : null,
-      text: popup ? popup.querySelector('[data-flow-text]') : null,
-      watch: popup ? popup.querySelector('[data-flow-watch]') : null,
-      skips: popup ? Array.prototype.slice.call(popup.querySelectorAll('[data-flow-skip]')) : [],
-    };
-    defaultCopy = {
-      title: ui.title ? ui.title.textContent : '',
-      text: ui.text ? ui.text.textContent : '',
-      watch: ui.watch ? ui.watch.innerHTML : '',
-    };
-  }
-
-  function restorePopupCopy() {
-    if (ui.title) ui.title.textContent = defaultCopy.title;
-    if (ui.text) ui.text.textContent = defaultCopy.text;
-    if (ui.watch) {
-      ui.watch.innerHTML = defaultCopy.watch;
-      ui.watch.classList.remove('hidden', 'is-loading');
-      ui.watch.disabled = false;
-    }
-    for (var i = 0; i < ui.skips.length; i++) ui.skips[i].classList.remove('hidden');
-  }
-
-  function showWatchLoading() {
-    if (!ui.watch) return;
-    ui.watch.classList.add('is-loading');
-    ui.watch.disabled = true;
-    ui.watch.innerHTML = '<span class="support-btn-spinner"></span> Loading…';
-  }
-
-  function hidePopup() {
-    if (!ui.popup) return;
-    ui.popup.classList.add('hidden');
-    ui.popup.setAttribute('aria-hidden', 'true');
+    ui = { spinner: document.getElementById('adflow-spinner') };
   }
 
   function showSpinner() {

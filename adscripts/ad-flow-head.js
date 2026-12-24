@@ -28,7 +28,7 @@
     pageKind: detectPageKind(location.pathname),
     // Enabled immediately so late-loaded play pages don't miss the click handler.
     flowPage: !!(cfg.adsEnabled && cfg.adFlowEnabled),
-    isApp: resolveAppVisitor(cfg.adFlow && cfg.adFlow.appUtmSource),
+    isApp: resolveAppVisitor(),
     isAppEntry: false,
     banners: [],
     inter: null,
@@ -116,11 +116,10 @@
   }
 
   /**
-   * App traffic = arrived with ?utm_source=<source>.
-   * Same on mobile and desktop. Flag is session-scoped; URL is cleaned after read.
+   * UTM traffic = arrived with any ?utm_* tag (utm_source, utm_medium, ...).
+   * Flag is session-scoped. The tags stay in the URL so analytics can read them.
    */
-  function resolveAppVisitor(source) {
-    if (!source) return false;
+  function resolveAppVisitor() {
     var KEY = 'ad_flow_app';
     var flagged = false;
     try {
@@ -129,8 +128,11 @@
       /* storage blocked */
     }
 
-    var params = new URLSearchParams(location.search);
-    if (params.get('utm_source') === source) {
+    var tagged = false;
+    new URLSearchParams(location.search).forEach(function (value, name) {
+      if (name.toLowerCase().indexOf('utm_') === 0) tagged = true;
+    });
+    if (tagged) {
       flagged = true;
       appEntry = true;
       try {
@@ -138,9 +140,6 @@
       } catch (e) {
         /* ignore */
       }
-      params.delete('utm_source');
-      var qs = params.toString();
-      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     }
 
     return flagged;

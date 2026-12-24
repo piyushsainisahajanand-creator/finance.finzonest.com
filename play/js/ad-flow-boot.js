@@ -21,9 +21,7 @@
       '#adflow-spinner.cta-loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(15,23,42,.85);color:#fff;font:600 15px Arial,sans-serif}' +
       '#adflow-spinner.hidden{display:none!important}' +
       '#adflow-spinner .cta-spinner{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#ff6b35;animation:adflowSpin .8s linear infinite}' +
-      '@keyframes adflowSpin{to{transform:rotate(360deg)}}' +
-      '#adflow-popup.hidden{display:none!important}' +
-      '#adflow-popup.popup-ad-container{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7)}';
+      '@keyframes adflowSpin{to{transform:rotate(360deg)}}';
     (document.head || document.documentElement).appendChild(style);
   }
 
@@ -63,27 +61,6 @@
       spinner.innerHTML = '<div class="cta-spinner"></div><span>Loading…</span>';
       document.body.appendChild(spinner);
     }
-    if (!document.getElementById('adflow-popup')) {
-      var popup = document.createElement('div');
-      popup.id = 'adflow-popup';
-      popup.className = 'popup-ad-container support-popup hidden';
-      popup.setAttribute('role', 'dialog');
-      popup.setAttribute('aria-modal', 'true');
-      popup.setAttribute('aria-hidden', 'true');
-      popup.setAttribute('data-empty-title', 'Reward not available');
-      popup.setAttribute('data-empty-text', 'No sponsored ad right now — taking you there anyway.');
-      popup.innerHTML =
-        '<div class="support-card">' +
-        '<button type="button" class="support-close" data-flow-skip aria-label="Close">&times;</button>' +
-        '<div class="support-emoji">💛</div>' +
-        '<h3 class="support-title" data-flow-title>Support Us</h3>' +
-        '<p class="support-text" data-flow-text>Watch a short sponsored ad to help keep this content free for everyone.</p>' +
-        '<button type="button" class="support-watch" data-flow-watch>▶ Watch Sponsored Ad</button>' +
-        '<button type="button" class="support-skip" data-flow-skip>No thanks, continue</button>' +
-        '</div>';
-      document.body.appendChild(popup);
-    }
-
     var playAreas = document.querySelectorAll('#gameArea, .PlayBtn, .gameArea');
     for (var i = 0; i < playAreas.length; i++) {
       var a = playAreas[i].closest && playAreas[i].closest('a[href]');

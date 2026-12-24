@@ -4,8 +4,8 @@
  *  Loader: disabled for every visitor and page.
  *  Footer links are excluded (no loader, no ads).
  *
- *  UTM (?utm_source=app):
- *    page load / every page change: no rewarded ad
+ *  UTM (any ?utm_* tag):
+ *    page load with the tag:        rewarded (no popup)
  *    mobile first 5 card clicks:    rewarded
  *    mobile later clicks:           destination directly
  *    desktop/laptop clicks:         destination directly
@@ -25,20 +25,16 @@ window.SITE = window.SITE || {
   adFlow: {
     rewardUnit: 'reward',
     interUnit: 'inter',
-    appUtmSource: 'app',
     /** Hide the full-page loader for UTM and direct visitors. */
     loaderEnabled: false,
-    /** UTM: never open rewarded ads automatically on page load. */
+    /** UTM: open the rewarded ad on load of a page whose URL has utm tags. */
     autoPlay: 'app-entry',
     /** UTM onclick rewards are available only on mobile devices. */
     appRewardMobileOnly: true,
     /** UTM: show rewarded ads only on the first N content clicks per session. */
     appRewardClicks: 5,
-    /** Direct traffic never shows the Watch Ad popup. */
-    popupEvery: 0,
     interCountApp: 0,
     interCountDirect: 1,
-    interAfterPopup: 0,
     directLoaderMs: 0,
     appLoaderMs: 0,
     /** Content / game / play cards that run the click flow. */
@@ -50,9 +46,7 @@ window.SITE = window.SITE || {
     timings: {
       gptWatchdog: 3000,
       rewardReady: 4000,
-      popupWait: 2500,
       appWait: 4000,
-      unavailableDwell: 1400,
       interRender: 2500,
       interAppear: 1500,
       interDismiss: 15000,
